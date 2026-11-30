@@ -61,7 +61,7 @@ class MazeData {
   String? difficulty;
   MazeDataStart? start;
   MazeDataEnd? end;
-  List<MazeDataGridItem>? grid;
+  List<List<num>>? grid;
   String? html;
   MazeDataImage? image;
   MazeDataSolutionimage? solutionImage;
@@ -84,7 +84,7 @@ class MazeData {
       difficulty: json['difficulty'],
       start: json['start'] != null ? MazeDataStart.fromJson(json['start']) : null,
       end: json['end'] != null ? MazeDataEnd.fromJson(json['end']) : null,
-      grid: (json['grid'] as List?)?.map((e) => MazeDataGridItem.fromJson(e)).toList(),
+      grid: json['grid'] == null ? null : (json['grid'] as List).map((e0) => (e0 as List).map((e1) => e1 as num).toList()).toList(),
       html: json['html'],
       image: json['image'] != null ? MazeDataImage.fromJson(json['image']) : null,
       solutionImage: json['solutionImage'] != null ? MazeDataSolutionimage.fromJson(json['solutionImage']) : null,
@@ -118,108 +118,6 @@ class MazeDataEnd {
   factory MazeDataEnd.fromJson(Map<String, dynamic> json) => MazeDataEnd(
       x: json['x'],
       y: json['y'],
-    );
-}
-
-class MazeDataGridItem {
-  num? 0;
-  num? 1;
-  num? 2;
-  num? 3;
-  num? 4;
-  num? 5;
-  num? 6;
-  num? 7;
-  num? 8;
-  num? 9;
-  num? 10;
-  num? 11;
-  num? 12;
-  num? 13;
-  num? 14;
-  num? 15;
-  num? 16;
-  num? 17;
-  num? 18;
-  num? 19;
-  num? 20;
-  num? 21;
-  num? 22;
-  num? 23;
-  num? 24;
-  num? 25;
-  num? 26;
-  num? 27;
-  num? 28;
-  num? 29;
-  num? 30;
-
-  MazeDataGridItem({
-    this.0,
-    this.1,
-    this.2,
-    this.3,
-    this.4,
-    this.5,
-    this.6,
-    this.7,
-    this.8,
-    this.9,
-    this.10,
-    this.11,
-    this.12,
-    this.13,
-    this.14,
-    this.15,
-    this.16,
-    this.17,
-    this.18,
-    this.19,
-    this.20,
-    this.21,
-    this.22,
-    this.23,
-    this.24,
-    this.25,
-    this.26,
-    this.27,
-    this.28,
-    this.29,
-    this.30,
-  });
-
-  factory MazeDataGridItem.fromJson(Map<String, dynamic> json) => MazeDataGridItem(
-      0: json['0'],
-      1: json['1'],
-      2: json['2'],
-      3: json['3'],
-      4: json['4'],
-      5: json['5'],
-      6: json['6'],
-      7: json['7'],
-      8: json['8'],
-      9: json['9'],
-      10: json['10'],
-      11: json['11'],
-      12: json['12'],
-      13: json['13'],
-      14: json['14'],
-      15: json['15'],
-      16: json['16'],
-      17: json['17'],
-      18: json['18'],
-      19: json['19'],
-      20: json['20'],
-      21: json['21'],
-      22: json['22'],
-      23: json['23'],
-      24: json['24'],
-      25: json['25'],
-      26: json['26'],
-      27: json['27'],
-      28: json['28'],
-      29: json['29'],
-      30: json['30'],
     );
 }
 
